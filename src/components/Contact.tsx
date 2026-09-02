@@ -81,16 +81,14 @@ export function Contact() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.4}>
-            <div className="flex w-full justify-center lg:w-auto lg:justify-end">
+          <div className="flex w-full justify-center lg:w-auto lg:justify-end">
               <QR3DTree
-                qrImageSrc="/qr_test.png"
+                url="https://juanvega.vercel.app/"
                 size={280}
                 treeType="araguaney"
                 particleCount={4000}
               />
-            </div>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

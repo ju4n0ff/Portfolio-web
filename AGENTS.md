@@ -33,6 +33,10 @@ Portfolio personal (Juan Carlos Vega). React 19 + Vite 8 + TypeScript (strict) +
 - drei `Text` has no `transparent`/`opacity` props — use `fillOpacity`. To make text face the camera, wrap in `<Billboard>` (drei).
 - Skill hover hints are per-node strings in `SKILL_HINTS` (`Skills.tsx`), keyed by the localized label (mindset has both ES and EN label keys). Hovered card shows `hoveredNode.hint`; the network canvas stretches node X positions by viewport aspect (see `stretch` in `SkillsNetwork.tsx`).
 
+## QR3DTree
+
+- `src/components/QR3DTree/QR3DTree.tsx` renders a 3D tree with QR-code leaf nodes (`qrcode` lib for generation, `gsap` for camera animation). Has its own `QR3DTree.css`. Uses raw `three`/`@react-three/fiber` directly (no drei here).
+
 ## Projects
 
 - Images live in `src/assets/*.png`, imported in `src/data/projects.ts` (`image` field), rendered at natural aspect (never crop: no fixed 16:9 / `object-cover`).

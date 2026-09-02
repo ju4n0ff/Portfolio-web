@@ -1,7 +1,8 @@
 import { useRef, useState, useEffect, useCallback, useMemo } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import gsap from "gsap";
+import QRCode from "qrcode";
+
 import "./QR3DTree.css";
 
 // ============================================================
@@ -30,10 +31,10 @@ interface TreeConfig {
 type TreeType = "sakura" | "araguaney" | "forest" | "autumn";
 
 interface QR3DTreeProps {
+  url: string;
   size?: number;
   treeType?: TreeType;
   particleCount?: number;
-  qrImageSrc?: string;
   className?: string;
 }
 
@@ -275,10 +276,10 @@ function Scene3D({ qrPositions, particlePositions, treeColors, is3D, ambient, on
 // COMPONENTE PRINCIPAL QR3DTree
 // ============================================================
 export function QR3DTree({
+  url,
   size = 300,
   treeType = "sakura",
   particleCount = 4000,
-  qrImageSrc,
   className = "",
 }: QR3DTreeProps) {
   const [is3D, setIs3D] = useState(false);
@@ -286,35 +287,47 @@ export function QR3DTree({
   const [particlePositions, setParticlePositions] = useState<Float32Array | null>(null);
   const [treeColors, setTreeColors] = useState<Float32Array | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [qrSvg, setQrSvg] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const config = TREE_CONFIGS[treeType] || TREE_CONFIGS.sakura;
 
-  // Generar posiciones del QR a partir de la imagen
-  const generateQRPositions = useCallback(
-    (imgElement: HTMLImageElement) => {
-      const canvas = document.createElement("canvas");
-      const ctx = canvas.getContext("2d");
+  // Generate QR as SVG string + extract particle positions from offscreen canvas
+  useEffect(() => {
+    const qrSize = 280;
 
-      const qrSize = 100;
-      canvas.width = qrSize;
-      canvas.height = qrSize;
+    QRCode.toString(url, {
+      type: "svg",
+      width: qrSize,
+      margin: 2,
+      color: {
+        dark: "#000000",
+        light: "#ffffff",
+      },
+      errorCorrectionLevel: "M",
+    }).then((svgStr) => {
+      setQrSvg(svgStr);
 
-      ctx?.drawImage(imgElement, 0, 0, qrSize, qrSize);
-      const imageData = ctx?.getImageData(0, 0, qrSize, qrSize);
-      const pixels = imageData?.data;
+      // Also generate on offscreen canvas for particle extraction
+      const offscreen = document.createElement("canvas");
+      QRCode.toCanvas(offscreen, url, {
+        width: qrSize,
+        margin: 2,
+        color: { dark: "#000000", light: "#ffffff" },
+        errorCorrectionLevel: "M",
+      }).then(() => {
+        const ctx = offscreen.getContext("2d");
+        if (!ctx) return;
+        const imageData = ctx.getImageData(0, 0, qrSize, qrSize);
+        const pixels = imageData.data;
 
-      const positions: number[] = [];
-      const step = Math.max(1, Math.floor(qrSize / Math.sqrt(particleCount / 2)));
+        const positions: number[] = [];
+        const step = Math.max(1, Math.floor(qrSize / Math.sqrt(particleCount / 2)));
 
-      if (pixels) {
         for (let y = 0; y < qrSize; y += step) {
           for (let x = 0; x < qrSize; x += step) {
             const idx = (y * qrSize + x) * 4;
-            const r = pixels[idx];
-            const g = pixels[idx + 1];
-            const b = pixels[idx + 2];
-            const brightness = (r + g + b) / 3;
+            const brightness = (pixels[idx] + pixels[idx + 1] + pixels[idx + 2]) / 3;
 
             if (brightness < 128) {
               const px = ((x / qrSize) - 0.5) * 3;
@@ -324,42 +337,26 @@ export function QR3DTree({
             }
           }
         }
-      }
 
-      // Completar hasta particleCount
-      while (positions.length < particleCount * 3) {
-        const idx = Math.floor(Math.random() * (positions.length / 3)) * 3;
-        positions.push(
-          positions[idx] + (Math.random() - 0.5) * 0.1,
-          positions[idx + 1] + (Math.random() - 0.5) * 0.1,
-          positions[idx + 2] + (Math.random() - 0.5) * 0.1
-        );
-      }
+        while (positions.length < particleCount * 3) {
+          const idx = Math.floor(Math.random() * (positions.length / 3)) * 3;
+          positions.push(
+            positions[idx] + (Math.random() - 0.5) * 0.1,
+            positions[idx + 1] + (Math.random() - 0.5) * 0.1,
+            positions[idx + 2] + (Math.random() - 0.5) * 0.1
+          );
+        }
 
-      return new Float32Array(positions.slice(0, particleCount * 3));
-    },
-    [particleCount]
-  );
+        setQrPositions(new Float32Array(positions.slice(0, particleCount * 3)));
 
-  // Cargar imagen del QR y generar posiciones
-  useEffect(() => {
-    if (!qrImageSrc) return;
+        const treePos = generateTreePositions(particleCount, config);
+        setParticlePositions(treePos.positions);
+        setTreeColors(treePos.colors);
+        setIsLoaded(true);
+      });
+    });
+  }, [url, particleCount, config]);
 
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => {
-      const qrPos = generateQRPositions(img);
-      setQrPositions(qrPos);
-
-      const treePos = generateTreePositions(particleCount, config);
-      setParticlePositions(treePos.positions);
-      setTreeColors(treePos.colors);
-      setIsLoaded(true);
-    };
-    img.src = qrImageSrc;
-  }, [qrImageSrc, generateQRPositions, particleCount, config]);
-
-  // Hover para cambiar entre QR y 3D
   const handleMouseEnter = useCallback(() => {
     if (isLoaded) setIs3D(true);
   }, [isLoaded]);
@@ -367,18 +364,6 @@ export function QR3DTree({
   const handleMouseLeave = useCallback(() => {
     if (isLoaded) setIs3D(false);
   }, [isLoaded]);
-
-  // Animacion de entrada
-  useEffect(() => {
-    if (containerRef.current) {
-      gsap.from(containerRef.current, {
-        opacity: 0,
-        y: 20,
-        duration: 0.6,
-        ease: "power2.out",
-      });
-    }
-  }, []);
 
   return (
     <div
@@ -388,14 +373,13 @@ export function QR3DTree({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      {/* QR Estatico */}
+      {/* QR Estatico — SVG, resolution-independent, always crisp */}
       <div className={`qr3d-tree__qr ${is3D ? "qr3d-tree__qr--hidden" : ""}`}>
-        {qrImageSrc ? (
-          <img
-            src={qrImageSrc}
-            alt="QR Code"
-            className="qr3d-tree__qr-image"
-            draggable={false}
+        {qrSvg ? (
+          <div
+            className="qr3d-tree__qr-svg"
+            style={{ width: "85%", height: "85%" }}
+            dangerouslySetInnerHTML={{ __html: qrSvg }}
           />
         ) : (
           <div className="qr3d-tree__qr-placeholder">
