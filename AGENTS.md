@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Portfolio personal (Juan Carlos Vega). React 19 + Vite 8 + TypeScript (strict) + Tailwind CSS 4 + framer-motion + three (@react-three/fiber, drei).
+Portfolio personal (Juan Carlos Vega). React 19 + Vite 8 + TypeScript (strict) + Tailwind CSS 4 + framer-motion + three (@react-three/fiber).
 
 ## Commands
 
@@ -40,13 +40,11 @@ Portfolio personal (Juan Carlos Vega). React 19 + Vite 8 + TypeScript (strict) +
 ## Skills section
 
 - `src/components/Skills.tsx` renders an icon cloud (uses `IconCloud` from `src/components/ui/icon-cloud.tsx`).
-- `src/components/SkillTree.tsx` renders a 2D animated SVG skill tree with framer-motion. Not 3D.
-- Skills data lives in the same `Skills.tsx` file (`SKILLS`, `SKILL_LABELS` records). Category structure and hints are in `SkillTree.tsx` (`CATEGORIES` record).
+- Skills data lives in `Skills.tsx` (`SKILLS`, `SKILL_LABELS` records) with per-skill descriptions and personal notes.
 
 ## QR3DTree
 
 - `src/components/QR3DTree/QR3DTree.tsx` renders a 3D tree with QR-code leaf nodes (`qrcode` lib for generation). Has its own `QR3DTree.css`. Uses raw `three`/`@react-three/fiber` directly — this is the only component in the repo that uses three.js.
-- `@react-three/drei` is in `package.json` but is **not imported anywhere** in the source code (legacy dep).
 
 ## Projects
 

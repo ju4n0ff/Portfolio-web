@@ -31,7 +31,7 @@ export function Projects() {
                     href={project.demo || project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="relative block overflow-hidden rounded-lg border border-line bg-bone shadow-[0_1px_2px_rgba(44,34,20,0.05)]"
+                    className="relative block overflow-hidden rounded-lg border border-line bg-bone shadow-sm"
                     aria-label={`${project.name} — ${t.projects.live}`}
                   >
                     <div className="overflow-hidden">

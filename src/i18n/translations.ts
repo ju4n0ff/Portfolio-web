@@ -92,7 +92,7 @@ export const translations: Record<Lang, Translation> = {
     hero: {
       role: "Full-Stack",
       roleAccent: "Developer",
-      lema: "",
+      lema: "Construyendo experiencias digitales inmersivas.",
       cta: "Ver proyectos",
       ctaSecondary: "Contáctame",
       downloadCv: "Descargar CV",

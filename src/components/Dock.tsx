@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "../i18n/LanguageContext";
+import { useScrollTo } from "../hooks/useScrollTo";
 import { ThemeToggler } from "./ThemeToggler";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "./Icons";
 
@@ -57,6 +58,7 @@ function DockItem({
       style={{ scale }}
       className="relative flex h-10 items-center justify-center"
       aria-label={label}
+      aria-current={isActive ? "page" : undefined}
     >
       <div
         className={`flex h-full w-full items-center justify-center rounded-full transition-colors duration-200 ${
@@ -119,14 +121,13 @@ export function Dock() {
     };
   }, [mobileOpen]);
 
+  const scrollTo = useScrollTo();
+
   const go = (id: string) => {
     setMobileOpen(false);
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: id === "contact" ? "end" : "start" });
-        }
+        scrollTo(id);
       });
     });
   };

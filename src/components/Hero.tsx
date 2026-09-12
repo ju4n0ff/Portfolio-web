@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "../i18n/LanguageContext";
+import { useScrollTo } from "../hooks/useScrollTo";
 import { ArrowRightIcon } from "./Icons";
 import { KineticText } from "./KineticText";
 import { Terminal } from "./Terminal";
@@ -8,13 +9,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   const { t } = useLanguage();
-
-  const go = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: id === "contact" ? "end" : "start" });
-    }
-  };
+  const go = useScrollTo();
 
   return (
     <section id="inicio" className="relative flex min-h-svh flex-col overflow-hidden">

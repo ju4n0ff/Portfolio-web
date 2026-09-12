@@ -1,10 +1,16 @@
-import { motion } from "framer-motion";
 import { useLanguage } from "../i18n/LanguageContext";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 export function Experience() {
   const { t } = useLanguage();
+
+  const go = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: id === "contact" ? "end" : "start" });
+    }
+  };
 
   return (
     <section id="experience" className="border-t border-line bg-sand/60">
@@ -51,13 +57,14 @@ export function Experience() {
         </div>
 
         <Reveal delay={0.2}>
-          <motion.p
-            whileHover={{ x: 4 }}
-            transition={{ duration: 0.3 }}
-            className="mt-14 font-display text-lg text-clay"
+          <button
+            type="button"
+            onClick={() => go("contact")}
+            className="mt-14 group inline-flex items-center gap-2 font-display text-lg text-clay transition-colors duration-300 hover:text-terracotta"
           >
-            {t.hero.lema}
-          </motion.p>
+            {t.contact.emailCta}
+            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </button>
         </Reveal>
       </div>
     </section>
