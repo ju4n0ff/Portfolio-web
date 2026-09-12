@@ -108,25 +108,26 @@ export function Terminal() {
       transition={{ duration: 0.9, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative w-full max-w-[440px] select-none rounded-xl border border-ink/15 bg-espresso shadow-[0_24px_60px_-24px_rgba(28,25,23,0.45)]"
+      className="relative w-full max-w-[440px] select-none rounded-xl border border-white/10 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)]"
+      style={{ backgroundColor: "#1a1714" }}
       role="img"
       aria-label="Terminal con comandos de ejemplo"
     >
-      <div className="flex items-center gap-2 border-b border-cream/10 px-4 py-3">
-        <span aria-hidden className="h-3 w-3 rounded-full bg-terracotta" />
-        <span aria-hidden className="h-3 w-3 rounded-full bg-gold" />
-        <span aria-hidden className="h-3 w-3 rounded-full bg-fog" />
-        <span className="ml-3 font-mono text-xs text-cream/45">
+      <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+        <span aria-hidden className="h-3 w-3 rounded-full bg-[#e06040]" />
+        <span aria-hidden className="h-3 w-3 rounded-full bg-[#d4a44a]" />
+        <span aria-hidden className="h-3 w-3 rounded-full bg-[#5a9a5a]" />
+        <span className="ml-3 font-mono text-xs text-white/40">
           ju4n0ff@portfolio — zsh
         </span>
         <span className="ml-auto flex items-center gap-2">
-          <span className="font-mono text-[10px] text-cream/40">
+          <span className="font-mono text-[10px] text-white/35">
             {paused ? "paused" : "auto"}
           </span>
           <button
             type="button"
             onClick={() => setManualPause((p) => !p)}
-            className="flex h-6 w-6 items-center justify-center rounded-full bg-cream/10 text-cream/70 transition-colors hover:bg-cream/20 hover:text-cream"
+            className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-white/60 transition-colors hover:bg-white/20 hover:text-white/90"
             aria-label={paused ? "Reanudar terminal" : "Pausar terminal"}
           >
             {paused ? (
@@ -154,11 +155,11 @@ export function Terminal() {
           className="max-h-[240px] overflow-y-auto px-5 py-4 font-mono text-[13px] leading-[1.75]"
         >
           <div className="flex items-baseline gap-2">
-            <span aria-hidden className="text-terracotta">
+            <span aria-hidden className="text-[#d4854f]">
               ❯
             </span>
-            <span className="text-cream/50">~</span>
-            <span className="whitespace-pre text-cream/90">{command.cmd.slice(0, state.typed)}</span>
+            <span className="text-white/45">~</span>
+            <span className="whitespace-pre text-white/85">{command.cmd.slice(0, state.typed)}</span>
             <Cursor blinking={!paused && state.phase === "type"} />
           </div>
 
@@ -168,7 +169,7 @@ export function Terminal() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.25 }}
-              className={line.startsWith("✓") ? "text-gold" : "text-cream/55"}
+              className={line.startsWith("✓") ? "text-[#d4a44a]" : "text-white/50"}
             >
               {line}
             </motion.p>
@@ -176,10 +177,10 @@ export function Terminal() {
 
           {state.phase === "idle" && (
             <div className="flex items-baseline gap-2">
-              <span aria-hidden className="text-terracotta">
+              <span aria-hidden className="text-[#d4854f]">
                 ❯
               </span>
-              <span className="text-cream/50">~</span>
+              <span className="text-white/45">~</span>
               <Cursor blinking />
             </div>
           )}
@@ -193,7 +194,7 @@ function Cursor({ blinking = true }: { blinking?: boolean }) {
   return (
     <span
       aria-hidden
-      className={`inline-block h-[1.1em] w-[0.55em] translate-y-[0.18em] bg-cream/80 ${
+      className={`inline-block h-[1.1em] w-[0.55em] translate-y-[0.18em] bg-white/75 ${
         blinking ? "animate-pulse" : ""
       }`}
     />

@@ -22,6 +22,7 @@ export interface Translation {
     lema: string;
     cta: string;
     ctaSecondary: string;
+    downloadCv: string;
     available: string;
   };
   about: {
@@ -68,6 +69,7 @@ export interface Translation {
     title: string;
     subtitle: string;
     emailCta: string;
+    downloadCv: string;
     social: string;
     location: string;
   };
@@ -93,6 +95,7 @@ export const translations: Record<Lang, Translation> = {
       lema: "",
       cta: "Ver proyectos",
       ctaSecondary: "Contáctame",
+      downloadCv: "Descargar CV",
       available: "Disponible para oportunidades",
     },
     about: {
@@ -165,6 +168,7 @@ export const translations: Record<Lang, Translation> = {
       title: "Construyamos algo memorable.",
       subtitle: "¿Tienes un proyecto, una idea o simplemente quieres hablar de tecnología? Mi bandeja de entrada está abierta.",
       emailCta: "Escríbeme",
+      downloadCv: "Descargar CV",
       social: "Encuéntrame en",
       location: "Resido en Perú · Actualmente de intercambio en Santiago de Chile",
     },
@@ -188,6 +192,7 @@ export const translations: Record<Lang, Translation> = {
       lema: "Building immersive digital experiences.",
       cta: "See projects",
       ctaSecondary: "Get in touch",
+      downloadCv: "Download CV",
       available: "Available for opportunities",
     },
     about: {
@@ -260,6 +265,7 @@ export const translations: Record<Lang, Translation> = {
       title: "Let's build something memorable.",
       subtitle: "Got a project, an idea, or just want to talk tech? My inbox is open.",
       emailCta: "Email me",
+      downloadCv: "Download CV",
       social: "Find me on",
       location: "Based in Peru · Currently on exchange in Santiago, Chile",
     },

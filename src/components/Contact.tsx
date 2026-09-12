@@ -51,6 +51,30 @@ export function Contact() {
               </a>
             </Reveal>
 
+            <Reveal delay={0.28}>
+              <a
+                href="/JuanVega%20CV.pdf"
+                download
+                className="group inline-flex items-center gap-3"
+                aria-label={t.contact.downloadCv}
+              >
+                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-line-strong text-ink transition-colors duration-300 group-hover:border-terracotta group-hover:text-terracotta">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                </span>
+                <motion.span
+                  whileHover={{ x: 4 }}
+                  transition={{ duration: 0.3 }}
+                  className="font-display text-2xl font-semibold text-ink decoration-terracotta/60 decoration-2 underline-offset-[6px] group-hover:underline sm:text-3xl"
+                >
+                  {t.contact.downloadCv}
+                </motion.span>
+              </a>
+            </Reveal>
+
             <Reveal delay={0.32}>
               <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-12">
                 <span className="text-xs font-semibold tracking-[0.28em] uppercase text-fog">

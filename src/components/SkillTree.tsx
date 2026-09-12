@@ -247,7 +247,7 @@ function SkillNode({
           className="flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold tracking-wide text-ink transition-all duration-300 sm:px-4 sm:py-2 sm:text-xs"
           style={{
             borderColor: `${color}40`,
-            background: `linear-gradient(135deg, rgba(250,246,240,0.95) 0%, rgba(243,237,227,0.9) 100%)`,
+            background: `linear-gradient(135deg, var(--palette-cream) 0%, var(--palette-sand) 100%)`,
             boxShadow: `0 1px 3px rgba(0,0,0,0.06)`,
           }}
         >
@@ -264,7 +264,7 @@ function SkillNode({
             className="whitespace-nowrap rounded-lg px-3 py-1.5 text-[10px] font-medium shadow-lg sm:text-xs"
             style={{
               background: color,
-              color: "#FAF6F0",
+              color: "var(--palette-cream)",
               boxShadow: `0 4px 20px ${glow}`,
             }}
           >
@@ -326,7 +326,7 @@ function CategoryNode({
             borderColor: isActive ? meta.color : `${meta.color}50`,
             background: isActive
               ? `linear-gradient(135deg, ${meta.color}15 0%, ${meta.color}08 100%)`
-              : "rgba(250,246,240,0.9)",
+              : "var(--palette-cream)",
             boxShadow: isActive ? `0 0 24px ${meta.glow}, 0 4px 16px rgba(0,0,0,0.08)` : "0 2px 8px rgba(0,0,0,0.06)",
           }}
         >
@@ -442,7 +442,7 @@ export function SkillTree() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 90% 70% at 50% 45%, #FAF6F0 0%, #F3EDE3 50%, #EDE4D3 100%)",
+            "radial-gradient(ellipse 90% 70% at 50% 45%, var(--palette-cream) 0%, var(--palette-sand) 50%, var(--palette-sand) 100%)",
         }}
       />
 
@@ -451,7 +451,7 @@ export function SkillTree() {
         className="absolute inset-0 opacity-[0.03]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(28,25,23,1) 1px, transparent 1px), linear-gradient(90deg, rgba(28,25,23,1) 1px, transparent 1px)",
+            "linear-gradient(var(--palette-ink) 1px, transparent 1px), linear-gradient(90deg, var(--palette-ink) 1px, transparent 1px)",
           backgroundSize: "40px 40px",
         }}
       />
