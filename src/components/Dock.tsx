@@ -123,7 +123,10 @@ export function Dock() {
     setMobileOpen(false);
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: id === "contact" ? "end" : "start" });
+        }
       });
     });
   };
