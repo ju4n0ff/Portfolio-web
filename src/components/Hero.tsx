@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "../i18n/LanguageContext";
 import { ArrowRightIcon } from "./Icons";
+import { KineticText } from "./KineticText";
 import { Terminal } from "./Terminal";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -29,24 +30,28 @@ export function Hero() {
               {t.hero.available}
             </motion.p>
 
-            <h1 className="font-display font-semibold leading-[0.98] tracking-tight text-ink">
-              <motion.span
-                initial={{ opacity: 0, y: 60 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.25, ease }}
-                className="block text-[12.5vw] sm:text-7xl lg:text-[5.25rem]"
-              >
-                Juan Carlos
-              </motion.span>
-              <motion.span
-                initial={{ opacity: 0, y: 60 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.38, ease }}
-                className="block text-[12.5vw] sm:text-7xl lg:text-[5.25rem]"
-              >
-                Vega Graterol
-              </motion.span>
-            </h1>
+            <motion.div
+              initial={{ opacity: 0, y: 60 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.25, ease }}
+            >
+              <KineticText
+                text="Juan Carlos"
+                as="h1"
+                className="font-display font-semibold leading-[0.98] tracking-tight text-ink text-[12.5vw] sm:text-7xl lg:text-[5.25rem]"
+              />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 60 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.38, ease }}
+            >
+              <KineticText
+                text="Vega Graterol"
+                as="h1"
+                className="font-display font-semibold leading-[0.98] tracking-tight text-ink text-[12.5vw] sm:text-7xl lg:text-[5.25rem]"
+              />
+            </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 24 }}
