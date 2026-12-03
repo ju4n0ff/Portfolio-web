@@ -21,7 +21,7 @@ Portfolio personal (Juan Carlos Vega). React 19 + Vite 8 + TypeScript (strict) +
 ## Dark mode
 
 - Custom palette colors (`cream`, `bone`, `sand`, `ink`, `espresso`, `clay`, `fog`, `terracotta`, `gold`, `line`, `line-strong`) are CSS custom properties (`--palette-*`) that override in `.dark`. All Tailwind classes like `text-ink`, `bg-cream`, `border-line` adapt automatically.
-- Inline styles in components (e.g. `SkillTree.tsx`) must use `var(--palette-*)` instead of hardcoded hex colors to support dark mode.
+- Inline styles in components must use `var(--palette-*)` instead of hardcoded hex colors to support dark mode.
 - The shadcn variables (`--background`, `--foreground`, etc.) are also overridden in `.dark`.
 
 ## i18n convention

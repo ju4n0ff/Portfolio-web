@@ -1,6 +1,6 @@
 import raymiImg from "../assets/Raymi.png";
 import cinescopeImg from "../assets/Cinescope.png";
-import calculadoraImg from "../assets/Calculadora.png";
+import senaCLImg from "../assets/SenaCL.png";
 
 export interface Project {
   id: string;
@@ -44,22 +44,22 @@ export const projects: Project[] = [
     },
     tags: ["Angular", "Spring Boot", "PostgreSQL", "JWT", "Supabase", "Swiper"],
     github: "https://github.com/ju4n0ff/peliculasWeb",
-    demo: "https://peliculas-web-tau.vercel.app/",
+    demo: "https://ciscope.vercel.app/home",
   },
   {
-    id: "calculadora",
-    name: "CALCULADORA",
-    image: calculadoraImg,
+    id: "senacl",
+    name: "SeñaCL",
+    image: senaCLImg,
     imageAlt: {
-      es: "Vista previa de la Calculadora de huella de carbono",
-      en: "Preview of the carbon footprint calculator",
+      es: "Vista previa de SeñaCL, traductor de Lengua de Señas Chilena",
+      en: "Preview of SeñaCL, a Chilean Sign Language translator",
     },
     description: {
-      es: "Calculadora de huella de carbono por consumo eléctrico. Los clientes se registran, ingresan sus artefactos eléctricos y la calculadora estima las emisiones de CO₂. Permite simular cambios, ver historial de consumo, gestionar reclamos y solicitar nuevos suministros. Los administradores tienen panel para gestionar clientes, tarifas, reclamos y reportes consolidados con gráficos Chart.js.",
-      en: "A carbon footprint calculator for electricity consumption. Clients register, log their electrical appliances, and the calculator estimates CO₂ emissions. It lets them simulate changes, review consumption history, manage claims, and request new supplies. Admins get a panel to manage clients, tariffs, claims, and consolidated reports with Chart.js charts.",
+      es: "Traductor de Lengua de Señas Chilena (LSCh) a texto y voz en tiempo real. La cámara detecta las señas y el sistema las interpreta al instante, sin enviar el video a ningún servidor. Construido con Angular, FastAPI y Supabase, usa MediaPipe para el seguimiento de manos y un modelo de machine learning entrenado para reconocer las señas. Nació enfocado en Chile y está preparado para expandirse próximamente a México y Perú.",
+      en: "A Chilean Sign Language (LSCh) translator that turns signs into text and speech in real time. The camera detects signs and the system interprets them instantly, without sending video to any server. Built with Angular, FastAPI and Supabase, it uses MediaPipe for hand tracking and a machine learning model trained to recognize signs. It started focused on Chile and is ready to expand soon to Mexico and Peru.",
     },
-    tags: ["Spring Boot", "React 19", "MySQL", "JPA/Hibernate", "Chart.js", "Maven"],
-    github: "https://github.com/ju4n0ff/Calculadora-de-huella-de-carbono",
-    demo: "",
+    tags: ["Angular", "FastAPI", "Supabase", "MediaPipe", "Machine Learning"],
+    github: "",
+    demo: "https://singcl.vercel.app/",
   },
 ];

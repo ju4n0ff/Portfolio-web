@@ -92,16 +92,18 @@ export function Projects() {
 
                     <Reveal delay={0.28}>
                       <div className="mt-1 flex flex-wrap items-center gap-6 border-t border-line pt-5">
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group/link inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors duration-200 hover:text-terracotta"
-                        >
-                          <GitHubIcon className="h-4 w-4" />
-                          {t.projects.code}
-                          <ArrowRightIcon className="h-3.5 w-3.5 -rotate-45 transition-transform duration-300 group-hover/link:translate-x-0.5" />
-                        </a>
+                        {project.github && (
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group/link inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors duration-200 hover:text-terracotta"
+                          >
+                            <GitHubIcon className="h-4 w-4" />
+                            {t.projects.code}
+                            <ArrowRightIcon className="h-3.5 w-3.5 -rotate-45 transition-transform duration-300 group-hover/link:translate-x-0.5" />
+                          </a>
+                        )}
                         {project.demo && (
                           <a
                             href={project.demo}
