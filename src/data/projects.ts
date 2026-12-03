@@ -59,7 +59,7 @@ export const projects: Project[] = [
       en: "A Chilean Sign Language (LSCh) translator that turns signs into text and speech in real time. The camera detects signs and the system interprets them instantly, without sending video to any server. Built with Angular, FastAPI and Supabase, it uses MediaPipe for hand tracking and a machine learning model trained to recognize signs. It started focused on Chile and is ready to expand soon to Mexico and Peru.",
     },
     tags: ["Angular", "FastAPI", "Supabase", "MediaPipe", "Machine Learning"],
-    github: "",
+    github: "https://github.com/ju4n0ff/se-ascl",
     demo: "https://singcl.vercel.app/",
   },
 ];
